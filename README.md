@@ -46,12 +46,42 @@ On the breadboard, Pin 12 (`GPIO 18`) enters a single PWM node that splits into 
 | Branch B | PZT activity LED | Brown (cathode) | `R3 (330 Ω) → Red LED → − rail` | Brightness follows `V_cmd` |
 | Pin 16 | `GPIO 23` | Blue | `R2 (330 Ω) → Green LED → − rail` | Solid = `LOCKED`, blinking = `TRACKING` / warning |
 
-Additional bench documentation in `docs/`:
-* `docs/electrical_schematic.png` — Layout-independent schematic
-* `docs/rpi_gpio_pinout.png` — Raspberry Pi 3B+ 40-pin header mapping
-* `docs/wiring_diagram_as_built_lit.png` — Original bench photo with simulated LED glow overlaid on the untouched wiring
-* `docs/overview_schematic.png` — Logical 22-column breadboard overview
-* `docs/pinout_bom.csv` — Pinout and component table
+### Electrical Schematic & Lit Bench Reference
+
+![Electrical Schematic](docs/electrical_schematic.png)
+
+![Lit Bench Photo (Simulated LED Glow)](docs/wiring_diagram_as_built_lit.png)
+
+*Original untouched bench photograph with simulated red (`#4`, PZT activity) and green (`#11`, Lock) LED glow composited directly inside the clear domes — zero moved wires, resistors, capacitor leads, or junction dots.*
+
+<details>
+<summary><strong>Additional Hardware Reference Views (GPIO Pinout, 22-Column Overview &amp; Original Annotated Photo)</strong></summary>
+
+#### Raspberry Pi 3B+ 40-Pin Header Mapping
+![Raspberry Pi 3B+ 40-Pin GPIO Pinout](docs/rpi_gpio_pinout.png)
+
+#### Logical 22-Column Breadboard Overview
+![Logical 22-Column System Overview](docs/overview_schematic.png)
+
+#### Original Annotated Bench Photo (Unlit)
+![Original Annotated As-Built Wiring Photo](docs/wiring_diagram_as_built_original.png)
+
+</details>
+
+### Documentation Files (`docs/`)
+
+| File | Description |
+| :--- | :--- |
+| [`docs/wiring_diagram_as_built.png`](docs/wiring_diagram_as_built.png) / [`.svg`](docs/wiring_diagram_as_built.svg) | Main as-built vector wiring diagram (shown at top) |
+| [`docs/electrical_schematic.png`](docs/electrical_schematic.png) / [`.svg`](docs/electrical_schematic.svg) | Layout-independent electrical schematic (shown above) |
+| [`docs/wiring_diagram_as_built_lit.png`](docs/wiring_diagram_as_built_lit.png) | Bench photo with simulated LED glow overlaid on original wiring |
+| [`docs/wiring_diagram_as_built_original.png`](docs/wiring_diagram_as_built_original.png) | Original unlit annotated bench photo (source of truth) |
+| [`docs/rpi_gpio_pinout.png`](docs/rpi_gpio_pinout.png) | Raspberry Pi 3B+ 40-pin header mapping |
+| [`docs/overview_schematic.png`](docs/overview_schematic.png) | Logical 22-column breadboard overview |
+| [`docs/wiring_ascii_diagram.txt`](docs/wiring_ascii_diagram.txt) | Plain-text ASCII block diagram for terminals and docs |
+| [`docs/pinout_bom.csv`](docs/pinout_bom.csv) | Machine-readable pinout and bill of materials table |
+| [`docs/hil_experiment_results.png`](docs/hil_experiment_results.png) | 3-panel plot of the baseline ambient drift run (300 DPI) |
+| [`docs/hil_thermal_step_results.png`](docs/hil_thermal_step_results.png) | 3-panel plot of the thermal step-response run (300 DPI) |
 
 ---
 
@@ -132,7 +162,7 @@ Both files share the same 8-column header:
 | `env_drift_rad` | rad | Simulated optical phase drift (Edlén air model, mount expansion, 0.4 Hz vibration) |
 | `v_cmd_v` | V | PI actuator command sent to PWM (`0–3.3 V`, centered at `1.65 V`, modulo-2π wrap) |
 | `residual_rad` | rad | Uncompensated residual phase error after piezo correction |
-| `status` | — | Loop state: `LOCKED` (`\|residual_rad\| ≤ 0.12 rad`), `TRACKING`, or `THERMAL_WARN` (`\|ΔT\| ≥ 2.0 °C`) |
+| `status` | — | Loop state: `LOCKED` (`\|residual_rad\| < 0.12 rad`), `TRACKING`, or `THERMAL_WARN` (`\|ΔT\| ≥ 2.0 °C`) |
 
 ---
 
@@ -153,7 +183,7 @@ For complete optical design reports, acceptance test procedure (ATP) logs, therm
 * [`hil_phase_stabilizer.py`](hil_phase_stabilizer.py) — Register-level BME280 driver, Edlén phase-drift model, PWM interface (`pigpio` with `gpiozero` fallback), and 20 Hz PI control loop.
 * [`plot_hil_telemetry.py`](plot_hil_telemetry.py) — Headless Matplotlib (`Agg`) script producing 300 DPI 3-panel telemetry plots.
 * `data/` — Raw 20 Hz telemetry logs: [`hil_telemetry_log.csv`](data/hil_telemetry_log.csv) (ambient drift, 750 rows) and [`thermal_step_log.csv`](data/thermal_step_log.csv) (thermal step response, 801 rows).
-* `docs/` — Wiring schematics (PNG/SVG), lit bench photo, GPIO pinout, BOM CSV, and telemetry plots.
+* [`docs/`](docs/) — All 12 hardware schematics (PNG/SVG), lit and original bench photos, GPIO pinout, 22-column overview, ASCII diagram, BOM CSV, and 300 DPI telemetry plots (indexed above).
 
 ---
 
