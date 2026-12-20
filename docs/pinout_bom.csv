@@ -1,0 +1,7 @@
+Pin / Branch,Signal / Function,Physical Wire,Verified Connection,Circuit Role
+"Pins 1, 3, 5, 9","3.3V · SDA · SCL · GND","Qwiic Cable","SparkFun Qwiic SHIM → BME280 (I²C 0x77)","Direct Qwiic I²C bus (no 3.3V rail on breadboard)"
+"Pin 6","GND","Black","Top [−] rail (Col 2) + Col 1 GND Bridge","Common ground linking both breadboard [−] rails"
+"Pin 12","GPIO 18 (PWM0)","Yellow","PWM node (Col 5) — splits in parallel","20 kHz hardware PWM feeding both R1 and R3"
+"Branch A","RC Filter (V_out)","Node (Col 10)","R1 (1 kΩ) → V_out → C1 (10 µF) → [−] GND","Unloaded analog RC output (f_c ≈ 15.9 Hz)"
+"Branch B","PZT Activity LED","Brown (cathode)","R3 (330 Ω) → Red LED → Brown → [−] rail","Brightness follows V_cmd (clear housing on bench)"
+"Pin 16","GPIO 23","Blue","A15 → R2 (330 Ω) → Green LED → [−] rail","Solid = LOCKED · Blinking = TRACKING / warning"

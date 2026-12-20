@@ -1,0 +1,33 @@
++------------------------------------+                  +--------------------------------------------+
+|      Raspberry Pi 3 Model B+       |                  |      Solderless Breadboard (no +3.3V)      |
+|                                    |                  |                                            |
+|  Pins 1, 3, 5, 9                   |                  |  [+] Power Rails: UNUSED (open)            |
+|  [3.3V, SDA, SCL, GND]             |                  |                                            |
+|       |                            |                  |                                            |
+|  [SparkFun Qwiic SHIM]             |                  |                                            |
+|       +--(4-wire Qwiic cable)----->| SparkFun BME280 (I2C Bus 1, Addr 0x77)                        |
+|                                    |                  |                                            |
+|  Pin 6  [GND] ----------(Black)---------------------->| [-] Top GND Rail  <--+ (Black GND Bridge)  |
+|                                    |                  |                      v                     |
+|                                    |                  | [-] Bottom GND Rail                        |
+|                                    |                  |                                            |
+|  Pin 12 [GPIO 18 / PWM0] -(Yellow)------------------->| [PWM Node] (parallel split)                |
+|         (20 kHz hardware PWM)      |                  |   |                                        |
+|                                    |                  |   +--> [R1 = 1kΩ] ---> V_out (unloaded)    |
+|                                    |                  |                         |                  |
+|                                    |                  |                    [C1 = 10µF]             |
+|                                    |                  |                         |                  |
+|                                    |                  |                        [-] Top GND Rail    |
+|                                    |                  |   |                                        |
+|                                    |                  |   +--> [R3 = 330Ω] --> (Red: PZT activity) |
+|                                    |                  |                         |                  |
+|                                    |                  |                     (Brown)                |
+|                                    |                  |                         v                  |
+|                                    |                  |                        [-] Bottom GND Rail |
+|                                    |                  |                                            |
+|  Pin 16 [GPIO 23] -------(Blue)---------------------->| [R2 = 330Ω] ---------> (Green: Lock LED)   |
+|                                    |                  |                         |                  |
+|                                    |                  |                        [-] Top GND Rail    |
++------------------------------------+                  +--------------------------------------------+
+Note: Four extra loose jumper wires on the Pi header only hold the Qwiic SHIM mechanically (unconnected).
+      Both physical LEDs have clear domes; Red/Green indicate logical function.
