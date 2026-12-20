@@ -196,4 +196,4 @@ For complete optical design reports, acceptance test procedure (ATP) logs, therm
 
 ## License
 
-MIT License.
+This project is licensed under the Apache License 2.0.
