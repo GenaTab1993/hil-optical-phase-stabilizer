@@ -52,7 +52,7 @@ On the breadboard, Pin 12 (`GPIO 18`) enters a single PWM node that splits into 
 
 ![Lit Bench Photo (Simulated LED Glow)](docs/wiring_diagram_as_built_lit.png)
 
-*Original bench photograph with simulated red (`#4`, PZT activity) and green (`#11`, Lock) LED glow.*
+*Original untouched bench photograph with simulated red (`#4`, PZT activity) and green (`#11`, Lock) LED glow composited directly inside the clear domes — zero moved wires, resistors, capacitor leads, or junction dots.*
 
 <details>
 <summary><strong>Additional Hardware Reference Views (GPIO Pinout, 22-Column Overview &amp; Original Annotated Photo)</strong></summary>
@@ -74,8 +74,8 @@ On the breadboard, Pin 12 (`GPIO 18`) enters a single PWM node that splits into 
 | :--- | :--- |
 | [`docs/wiring_diagram_as_built.png`](docs/wiring_diagram_as_built.png) / [`.svg`](docs/wiring_diagram_as_built.svg) | Main as-built vector wiring diagram (shown at top) |
 | [`docs/electrical_schematic.png`](docs/electrical_schematic.png) / [`.svg`](docs/electrical_schematic.svg) | Layout-independent electrical schematic (shown above) |
-| [`docs/wiring_diagram_as_built_lit.png`](docs/wiring_diagram_as_built_lit.png) | Bench photo with simulated LED glow |
-| [`docs/wiring_diagram_as_built_original.png`](docs/wiring_diagram_as_built_original.png) | Original unlit annotated bench photo |
+| [`docs/wiring_diagram_as_built_lit.png`](docs/wiring_diagram_as_built_lit.png) | Bench photo with simulated LED glow overlaid on original wiring |
+| [`docs/wiring_diagram_as_built_original.png`](docs/wiring_diagram_as_built_original.png) | Original unlit annotated bench photo (source of truth) |
 | [`docs/rpi_gpio_pinout.png`](docs/rpi_gpio_pinout.png) | Raspberry Pi 3B+ 40-pin header mapping |
 | [`docs/overview_schematic.png`](docs/overview_schematic.png) | Logical 22-column breadboard overview |
 | [`docs/wiring_ascii_diagram.txt`](docs/wiring_ascii_diagram.txt) | Plain-text ASCII block diagram for terminals and docs |
@@ -196,4 +196,4 @@ For complete optical design reports, acceptance test procedure (ATP) logs, therm
 
 ## License
 
-This project is licensed under the Apache License 2.0.
+MIT License.
